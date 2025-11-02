@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Code Explainer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 AI Multi-Language Code Explainer (Gemini)</h1>
+        <p class="subtitle">Paste your code, choose a language, and let AI explain it!</p>
+
+        <form method="POST" action="/explain">
+            <label for="code">Your Code:</label><br>
+            <textarea name="code" id="code" rows="12" placeholder="Paste your code here...">{{ code or '' }}</textarea>
+
+            <div class="options">
+                <label for="language">Programming Language:</label>
+                <select name="language" id="language">
+                    {% set langs = ["Python", "Java", "C++", "JavaScript", "C#", "PHP", "Go", "TypeScript", "Ruby"] %}
+                    {% for lang in langs %}
+                        <option value="{{ lang }}" {% if language==lang %}selected{% endif %}>{{ lang }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="level">Complexity Level:</label>
+                <select name="level" id="level">
+                    <option value="beginner" {% if level=='beginner' %}selected{% endif %}>Beginner</option>
+                    <option value="expert" {% if level=='expert' %}selected{% endif %}>Expert</option>
+                </select>
+            </div>
+
+            <button type="submit">Explain Code</button>
+        </form>
+
+        {% if explanation %}
+        <div class="output">
+            <h2>💬 AI Explanation</h2>
+            <pre>{{ explanation }}</pre>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -7,7 +7,7 @@ import google.generativeai as genai
 
 load_dotenv()
 
-GEMINI_API_KEY = os.getenv("AIzaSyDMZOjBzcDFNGHTn6H3IdrTyFMFLC4F0v4")
+GEMINI_API_KEY = os.getenv("YOUR_GEMINI_API_KEY")
 if not GEMINI_API_KEY==GEMINI_API_KEY:
     raise RuntimeError("Put your real Gemini API key in GEMINI_API_KEY.")
 
@@ -70,4 +70,5 @@ Code ({language}):
 
 if __name__ == "__main__":
     app.run(debug=True,port=5000)
+
 
